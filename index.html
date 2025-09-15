@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Krish Joshi - Software Engineer</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animate.css for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- jsPDF for PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #1f3a93;
+            --secondary-color: #4a69bd;
+            --accent-color: #f1c40f;
+            --background-light: #f9f9f9;
+            --background-dark: #1e1e1e;
+            --text-light: #333333;
+            --text-dark: #f1f1f1;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            margin: 0;
+            background: var(--background-light);
+            color: var(--text-light);
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background: var(--background-dark);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header .parallax {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1526378725123-47b7b94a38c7?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            opacity: 0.2;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        header .container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header .typing {
+            font-size: 1.2rem;
+            height: 30px;
+            overflow: hidden;
+        }
+
+        header .contact {
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        header .contact a {
+            color: #ffffff;
+            text-decoration: underline;
+            transition: color 0.3s ease;
+        }
+
+        header .contact a:hover {
+            color: var(--accent-color);
+        }
+
+        header .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, color 0.3s ease;
+        }
+
+        header .social-links a:hover {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        nav {
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        section {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode section {
+            background: #2c2c2c;
+            color: var(--text-dark);
+        }
+
+        section h2 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s ease, transform 0.2s ease;
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            background: #e1b12c;
+            transform: scale(1.05);
+        }
+
+        .pdf-download {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #000;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .pdf-download:hover {
+            background: #e1b12c;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header .typing {
+                font-size: 1rem;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button> -->
+
+    <header>
+        <div class="parallax"></div>
+        <div class="container">
+            <h1>Krish Joshi</h1>
+            <div class="typing" id="typing-text"></div>
+            <div class="contact">
+                📞 <a href="tel:+918240783996">+91 8240783996</a> |
+                📧 <a href="mailto:joshikrish795@gmail.com">joshikrish795@gmail.com</a>
+            </div>
+            <div class="social-links">
+                🔗 <a href="https://www.linkedin.com/in/krish-joshi-b1012a177/" target="_blank">LinkedIn</a>
+                💻 <a href="https://github.com/joshi-krish12" target="_blank">GitHub</a>
+            </div>
+            <a href="#" class="pdf-download" onclick="downloadPDF()">Download PDF</a>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+    </nav>
+
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <ul>
+            <li><strong>Languages:</strong> JavaScript, C#</li>
+            <li><strong>Frontend:</strong> React.js, Vue.js, Next.js, HTML5, CSS3</li>
+            <li><strong>Backend:</strong> Node.js, Express.js, Nest.js, .NET Core, REST APIs</li>
+            <li><strong>Databases & Tools:</strong> MySQL, MongoDB, Docker, Linux (Ubuntu)</li>
+            <li><strong>Developer Tools:</strong> VS Code, Visual Studio, Eclipse, Git, GitHub, WordPress</li>
+        </ul>
+    </section>
+
+    <section id="experience">
+        <h2>Work Experience</h2>
+        <ul>
+            <li>
+                <strong>Xoxoday - Software Engineer (Mar 2024 – Present)</strong><br />
+                • Enhanced Giiftbox with responsive UI using Vue.js and React.js.<br />
+                • Led frontend development improving maintainability and reducing duplication by 25%.<br />
+                • Built scalable backend systems using .NET Core and Node.js.<br />
+                • Designed RESTful APIs and automated bulk operations for merchants and offers.
+            </li>
+            <li>
+                <strong>Xoxoday - Software Engineer Intern (Oct 2023 – Feb 2024)</strong><br />
+                • Designed secure user authentication systems using Node.js and React.js.<br />
+                • Built APIs integrated with MongoDB for robust data handling.<br />
+                • Improved CRM module reliability and system features.
+            </li>
+            <li>
+                <strong>BasketHunt Pvt. Ltd. - IT SME and Web Developer Intern (Jun 2023 – Aug 2023)</strong><br />
+                • Managed CRM tool integrations into BasketHunt workflows.<br />
+                • Built and customized responsive WordPress career site.<br />
+                • Communicated project updates with team leads.
+            </li>
+        </ul>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <p><strong>MCKV Institute of Engineering, Kolkata</strong> (Aug 2019 – Jun 2023)</p>
+        <p>Bachelor of Technology in Computer Science | CGPA: 9.08/10</p>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <ul>
+            <li>
+                <strong>Dashboard - Login & Signup (Oct 2023)</strong><br />
+                Developed secure authentication with JWT, Node.js, and React.js; implemented role-based access control
+                and session management.
+            </li>
+            <li>
+                <strong>To-Do List App</strong><br />
+                Built CRUD application with React.js, Node.js, and MySQL; optimized database queries for performance.
+            </li>
+            <li>
+                <strong>Cookie Clicker–Style Game (Mar 2024)</strong><br />
+                Designed a clicker game using React.js and Express.js; applied functional programming; integrated
+                MongoDB for persistence and real-time interaction.
+            </li>
+        </ul>
+    </section>
+
+    <footer>
+        © 2025 Krish Joshi | All Rights Reserved
+    </footer>
+
+    <script>
+        // Dark Mode Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // Typing Effect
+        const typingText = document.getElementById('typing-text');
+        const messages = ["Software Engineer", "Full-Stack Developer", "Tech Enthusiast"];
+        let msgIndex = 0;
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < messages[msgIndex].length) {
+                typingText.textContent += messages[msgIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 100);
+            } else {
+                setTimeout(erase, 1500);
+            }
+        }
+        function erase() {
+            if (charIndex > 0) {
+                typingText.textContent = messages[msgIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, 50);
+            } else {
+                msgIndex = (msgIndex + 1) % messages.length;
+                setTimeout(type, 500);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            type();
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', function () {
+            const parallax = document.querySelector('.parallax');
+            let offset = window.pageYOffset;
+            parallax.style.transform = `translateY(${offset * 0.5}px)`;
+        });
+
+        // PDF Download Function
+        async function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.setFontSize(16);
+            doc.text("Krish Joshi - Software Engineer", 10, 10);
+            doc.setFontSize(12);
+            doc.text("Skills", 10, 20);
+            doc.text("Languages: JavaScript, C#", 10, 30);
+            doc.text("Frontend: React.js, Vue.js, Next.js, HTML5, CSS3", 10, 40);
+            doc.text("Backend: Node.js, Express.js, Nest.js, .NET Core, REST APIs", 10, 50);
+            doc.text("Databases & Tools: MySQL, MongoDB, Docker, Linux (Ubuntu)", 10, 60);
+            doc.text("Developer Tools: VS Code, Visual Studio, Eclipse, Git, GitHub, WordPress", 10, 70);
+            doc.save("Krish-Joshi-Portfolio.pdf");
+        }
+    </script>
+
+</body>
+
+</html>
