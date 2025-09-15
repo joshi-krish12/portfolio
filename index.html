@@ -17,203 +17,600 @@
 
     <style>
         :root {
-            --primary-color: #1f3a93;
-            --secondary-color: #4a69bd;
-            --accent-color: #f1c40f;
-            --background-light: #f9f9f9;
-            --background-dark: #1e1e1e;
-            --text-light: #333333;
-            --text-dark: #f1f1f1;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #2d3748;
+            --text-secondary: #4a5568;
+            --text-light: #ffffff;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --shadow-strong: 0 30px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Inter', Arial, sans-serif;
-            margin: 0;
-            background: var(--background-light);
-            color: var(--text-light);
-            transition: background 0.3s ease, color 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
             overflow-x: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         body.dark-mode {
-            background: var(--background-dark);
-            color: var(--text-dark);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: var(--text-light);
         }
 
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: #ffffff;
-            padding: 60px 20px;
-            text-align: center;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        header .parallax {
-            position: absolute;
+        /* Floating particles background */
+        .particles {
+            position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://images.unsplash.com/photo-1526378725123-47b7b94a38c7?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
-            opacity: 0.2;
-            transform: translateY(0);
-            transition: transform 0.3s ease;
             pointer-events: none;
+            z-index: 1;
         }
 
-        header .container {
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        header {
             position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        header h1 {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        header .typing {
-            font-size: 1.2rem;
-            height: 30px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-gradient);
             overflow: hidden;
+            z-index: 2;
         }
 
-        header .contact {
-            font-size: 1rem;
-            margin-bottom: 15px;
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+            animation: grain 20s linear infinite;
         }
 
-        header .contact a {
-            color: #ffffff;
-            text-decoration: underline;
-            transition: color 0.3s ease;
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
         }
 
-        header .contact a:hover {
-            color: var(--accent-color);
+        .hero-content {
+            text-align: center;
+            z-index: 3;
+            position: relative;
+            max-width: 800px;
+            padding: 0 20px;
         }
 
-        header .social-links a {
-            display: inline-block;
-            margin: 0 10px;
-            color: #ffffff;
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .typing-container {
+            font-size: clamp(1.1rem, 4vw, 1.8rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            min-height: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 1s ease-out 0.9s both;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            color: var(--text-light);
             text-decoration: none;
             font-weight: 600;
-            transition: transform 0.2s ease, color 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        header .social-links a:hover {
-            color: var(--accent-color);
-            transform: scale(1.1);
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--accent-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-soft);
+            animation: slideInUp 1s ease-out 1.2s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
         }
 
         nav {
-            text-align: center;
-            margin: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
         }
 
-        nav a {
-            margin: 0 15px;
+        body.dark-mode nav {
+            background: rgba(26, 26, 46, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0 20px;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
             text-decoration: none;
-            color: var(--primary-color);
-            font-weight: 600;
-            transition: color 0.3s ease;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
         }
 
-        nav a:hover {
-            color: var(--secondary-color);
+        body.dark-mode .nav-link {
+            color: var(--text-light);
+        }
+
+        .nav-link:hover {
+            background: var(--primary-gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
         section {
-            max-width: 900px;
-            margin: 20px auto;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
-            transition: background 0.3s ease, color 0.3s ease;
+            margin-bottom: 3rem;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
         }
 
         body.dark-mode section {
-            background: #2c2c2c;
-            color: var(--text-dark);
+            background: rgba(26, 26, 46, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 20px 20px 0 0;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
         }
 
         section h2 {
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 5px;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
         }
 
-        ul {
-            list-style: none;
-            padding: 0;
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
         }
 
-        ul li {
-            margin-bottom: 15px;
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .about-text {
+            color: var(--text-light);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text strong {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .about-highlights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .highlight-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .highlight-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 15px 15px 0 0;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow-medium);
+        }
+
+        body.dark-mode .highlight-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .highlight-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .highlight-item h3 {
+            color: var(--text-light);
+        }
+
+        .highlight-item p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        body.dark-mode .highlight-item p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        body.dark-mode .skill-category:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-category h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .skill-category h3 {
+            color: var(--text-light);
+        }
+
+        .experience-item, .project-item {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid transparent;
+            border-image: var(--primary-gradient) 1;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode .experience-item,
+        body.dark-mode .project-item {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .experience-item:hover,
+        .project-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        body.dark-mode .experience-item:hover,
+        body.dark-mode .project-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .experience-item h3,
+        .project-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .experience-item h3,
+        body.dark-mode .project-item h3 {
+            color: var(--text-light);
+        }
+
+        .experience-item .company,
+        .project-item .date {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .experience-item .company,
+        body.dark-mode .project-item .date {
+            color: rgba(255, 255, 255, 0.7);
         }
 
         footer {
+            background: var(--dark-gradient);
+            color: var(--text-light);
             text-align: center;
-            padding: 15px;
-            background: var(--primary-color);
-            color: #fff;
-            font-size: 0.9rem;
+            padding: 2rem 0;
+            margin-top: 3rem;
         }
 
         .theme-toggle {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: var(--accent-color);
-            border: none;
-            padding: 10px 15px;
-            border-radius: 5px;
+            width: 50px;
+            height: 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
             cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-            transition: background 0.3s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 1000;
         }
 
         .theme-toggle:hover {
-            background: #e1b12c;
-            transform: scale(1.05);
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
         }
 
-        .pdf-download {
-            display: inline-block;
-            background: var(--accent-color);
-            color: #000;
-            text-decoration: none;
-            padding: 8px 15px;
-            border-radius: 5px;
-            margin-top: 20px;
-            transition: background 0.3s ease;
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .pdf-download:hover {
-            background: #e1b12c;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        @media (max-width: 600px) {
-            header h1 {
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-highlights {
+                order: -1;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            section {
+                padding: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero-content h1 {
                 font-size: 2rem;
             }
 
-            header .typing {
-                font-size: 1rem;
-            }
-
             .theme-toggle {
-                top: 10px;
-                right: 10px;
-                padding: 8px 12px;
-                font-size: 0.9rem;
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
             }
         }
     </style>
@@ -221,93 +618,163 @@
 
 <body>
 
-    <!-- <button class="theme-toggle" onclick="toggleTheme()">Toggle Theme</button> -->
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+    <!-- Floating particles background -->
+    <div class="particles" id="particles"></div>
 
     <header>
-        <div class="parallax"></div>
-        <div class="container">
+        <div class="hero-content">
             <h1>Krish Joshi</h1>
-            <div class="typing" id="typing-text"></div>
-            <div class="contact">
-                📞 <a href="tel:+918240783996">+91 8240783996</a> |
-                📧 <a href="mailto:joshikrish795@gmail.com">joshikrish795@gmail.com</a>
+            <div class="typing-container" id="typing-text"></div>
+            <div class="contact-info">
+                <a href="https://wa.me/918240783996" target="_blank" class="contact-item">
+                    💬 WhatsApp
+                </a>
+                <a href="mailto:joshikrish795@gmail.com" class="contact-item">
+                    📧 Email
+                </a>
             </div>
             <div class="social-links">
-                🔗 <a href="https://www.linkedin.com/in/krish-joshi-b1012a177/" target="_blank">LinkedIn</a>
-                💻 <a href="https://github.com/joshi-krish12" target="_blank">GitHub</a>
+                <a href="https://www.linkedin.com/in/krish-joshi-b1012a177/" target="_blank" class="social-link">
+                    🔗
+                </a>
+                <a href="https://github.com/joshi-krish12" target="_blank" class="social-link">
+                    💻
+                </a>
             </div>
-            <a href="#" class="pdf-download" onclick="downloadPDF()">Download PDF</a>
+            <a href="resume.pdf" class="cta-button" download>
+                📄 Download CV
+            </a>
         </div>
     </header>
 
     <nav>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
+        <div class="nav-container">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#projects" class="nav-link">Projects</a>
+        </div>
     </nav>
 
-    <section id="skills">
-        <h2>Technical Skills</h2>
-        <ul>
-            <li><strong>Languages:</strong> JavaScript, C#</li>
-            <li><strong>Frontend:</strong> React.js, Vue.js, Next.js, HTML5, CSS3</li>
-            <li><strong>Backend:</strong> Node.js, Express.js, Nest.js, .NET Core, REST APIs</li>
-            <li><strong>Databases & Tools:</strong> MySQL, MongoDB, Docker, Linux (Ubuntu)</li>
-            <li><strong>Developer Tools:</strong> VS Code, Visual Studio, Eclipse, Git, GitHub, WordPress</li>
-        </ul>
-    </section>
+    <div class="container">
+        <section id="about" class="fade-in">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Hello! I'm <strong>Krish Joshi</strong>, a passionate Software Engineer with a deep love for creating innovative solutions that make a real impact. With a strong foundation in both frontend and backend technologies, I thrive on turning complex problems into elegant, user-friendly applications.</p>
+                    
+                    <p>My journey in technology began with curiosity and has evolved into a career where I get to build scalable systems, craft beautiful user interfaces, and collaborate with amazing teams. I'm particularly drawn to the intersection of design and functionality, always striving to create products that are not only powerful but also intuitive.</p>
+                    
+                    <p>When I'm not coding, you'll find me exploring the latest tech trends, contributing to open-source projects, or diving into new frameworks and languages. I believe in continuous learning and staying ahead of the curve in this ever-evolving tech landscape.</p>
+                    
+                    <p>I'm currently open to new opportunities where I can leverage my full-stack expertise to build meaningful products and grow alongside innovative teams. Let's connect and create something amazing together!</p>
+                </div>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <h3>🎯 Mission</h3>
+                        <p>Building scalable, user-centric applications that solve real-world problems</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h3>🚀 Passion</h3>
+                        <p>Full-stack development with focus on modern web technologies</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h3>💡 Approach</h3>
+                        <p>Clean code, agile methodologies, and collaborative teamwork</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <section id="experience">
-        <h2>Work Experience</h2>
-        <ul>
-            <li>
-                <strong>Xoxoday - Software Engineer (Mar 2024 – Present)</strong><br />
-                • Enhanced Giiftbox with responsive UI using Vue.js and React.js.<br />
-                • Led frontend development improving maintainability and reducing duplication by 25%.<br />
-                • Built scalable backend systems using .NET Core and Node.js.<br />
-                • Designed RESTful APIs and automated bulk operations for merchants and offers.
-            </li>
-            <li>
-                <strong>Xoxoday - Software Engineer Intern (Oct 2023 – Feb 2024)</strong><br />
-                • Designed secure user authentication systems using Node.js and React.js.<br />
-                • Built APIs integrated with MongoDB for robust data handling.<br />
-                • Improved CRM module reliability and system features.
-            </li>
-            <li>
-                <strong>BasketHunt Pvt. Ltd. - IT SME and Web Developer Intern (Jun 2023 – Aug 2023)</strong><br />
-                • Managed CRM tool integrations into BasketHunt workflows.<br />
-                • Built and customized responsive WordPress career site.<br />
-                • Communicated project updates with team leads.
-            </li>
-        </ul>
-    </section>
+        <section id="skills" class="fade-in">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <p>JavaScript, C#</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <p>React.js, Vue.js, Next.js, HTML5, CSS3</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Backend</h3>
+                    <p>Node.js, Express.js, Nest.js, .NET Core, REST APIs</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Databases & Tools</h3>
+                    <p>MySQL, MongoDB, Docker, Linux (Ubuntu)</p>
+                </div>
+                <div class="skill-category">
+                    <h3>Developer Tools</h3>
+                    <p>VS Code, Visual Studio, Eclipse, Git, GitHub, WordPress</p>
+                </div>
+            </div>
+        </section>
 
-    <section id="education">
-        <h2>Education</h2>
-        <p><strong>MCKV Institute of Engineering, Kolkata</strong> (Aug 2019 – Jun 2023)</p>
-        <p>Bachelor of Technology in Computer Science | CGPA: 9.08/10</p>
-    </section>
+        <section id="experience" class="fade-in">
+            <h2>Work Experience</h2>
+            <div class="experience-item">
+                <h3>Software Engineer</h3>
+                <div class="company">Xoxoday (Mar 2024 – Present)</div>
+                <ul>
+                    <li>Enhanced Giiftbox with responsive UI using Vue.js and React.js</li>
+                    <li>Led frontend development improving maintainability and reducing duplication by 25%</li>
+                    <li>Built scalable backend systems using .NET Core and Node.js</li>
+                    <li>Designed RESTful APIs and automated bulk operations for merchants and offers</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h3>Software Engineer Intern</h3>
+                <div class="company">Xoxoday (Oct 2023 – Feb 2024)</div>
+                <ul>
+                    <li>Designed secure user authentication systems using Node.js and React.js</li>
+                    <li>Built APIs integrated with MongoDB for robust data handling</li>
+                    <li>Improved CRM module reliability and system features</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h3>IT SME and Web Developer Intern</h3>
+                <div class="company">BasketHunt Pvt. Ltd. (Jun 2023 – Aug 2023)</div>
+                <ul>
+                    <li>Managed CRM tool integrations into BasketHunt workflows</li>
+                    <li>Built and customized responsive WordPress career site</li>
+                    <li>Communicated project updates with team leads</li>
+                </ul>
+            </div>
+        </section>
 
-    <section id="projects">
-        <h2>Projects</h2>
-        <ul>
-            <li>
-                <strong>Dashboard - Login & Signup (Oct 2023)</strong><br />
-                Developed secure authentication with JWT, Node.js, and React.js; implemented role-based access control
-                and session management.
-            </li>
-            <li>
-                <strong>To-Do List App</strong><br />
-                Built CRUD application with React.js, Node.js, and MySQL; optimized database queries for performance.
-            </li>
-            <li>
-                <strong>Cookie Clicker–Style Game (Mar 2024)</strong><br />
-                Designed a clicker game using React.js and Express.js; applied functional programming; integrated
-                MongoDB for persistence and real-time interaction.
-            </li>
-        </ul>
-    </section>
+        <section id="education" class="fade-in">
+            <h2>Education</h2>
+            <div class="experience-item">
+                <h3>Bachelor of Technology in Computer Science</h3>
+                <div class="company">MCKV Institute of Engineering, Kolkata (Aug 2019 – Jun 2023)</div>
+                <p><strong>CGPA:</strong> 9.08/10</p>
+            </div>
+        </section>
+
+        <section id="projects" class="fade-in">
+            <h2>Projects</h2>
+            <div class="project-item">
+                <h3>Dashboard - Login & Signup</h3>
+                <div class="date">Oct 2023</div>
+                <p>Developed secure authentication with JWT, Node.js, and React.js; implemented role-based access control and session management.</p>
+            </div>
+            <div class="project-item">
+                <h3>To-Do List App</h3>
+                <div class="date">2023</div>
+                <p>Built CRUD application with React.js, Node.js, and MySQL; optimized database queries for performance.</p>
+            </div>
+            <div class="project-item">
+                <h3>Cookie Clicker–Style Game</h3>
+                <div class="date">Mar 2024</div>
+                <p>Designed a clicker game using React.js and Express.js; applied functional programming; integrated MongoDB for persistence and real-time interaction.</p>
+            </div>
+        </section>
+    </div>
 
     <footer>
         © 2025 Krish Joshi | All Rights Reserved
@@ -334,6 +801,7 @@
                 setTimeout(erase, 1500);
             }
         }
+        
         function erase() {
             if (charIndex > 0) {
                 typingText.textContent = messages[msgIndex].substring(0, charIndex - 1);
@@ -344,15 +812,76 @@
                 setTimeout(type, 500);
             }
         }
+
+        // Floating Particles Effect
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random size between 2px and 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Random position
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Random animation delay
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Scroll Animation Observer
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize everything when DOM is loaded
         document.addEventListener('DOMContentLoaded', () => {
             type();
-        });
-
-        // Parallax Effect
-        window.addEventListener('scroll', function () {
-            const parallax = document.querySelector('.parallax');
-            let offset = window.pageYOffset;
-            parallax.style.transform = `translateY(${offset * 0.5}px)`;
+            createParticles();
+            initScrollAnimations();
+            initSmoothScrolling();
         });
 
         // PDF Download Function
